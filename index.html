@@ -195,16 +195,16 @@ body.dark .thHint{color:#c9ae8a}
 .hvGrp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 8px;border-left:1px solid #ffffff33}
 .hvSp{flex:1}
 .hvStage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;padding-bottom:6px}
-.hvDevi{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:min(30vh,260px);aspect-ratio:3/4;border:7px solid #c9a227;outline:2px solid #8a6a12;outline-offset:-12px;
+.hvDevi{position:absolute;top:64px;left:50%;transform:translateX(-50%);height:calc((100% - 200px)*.78);aspect-ratio:3/4;z-index:0;border:10px solid #c9a227;outline:2px solid #8a6a12;outline-offset:-16px;
   border-radius:8px;background:#3a1a10;overflow:hidden;box-shadow:0 0 30px #ff8a0033;transition:box-shadow .6s}
 .hvDevi img{width:100%;height:100%;object-fit:cover;display:block}
 .hvDevi.noPh{display:none}
-#hvMantraTxt{position:absolute;top:calc(min(30vh,260px) + 38px);left:4%;right:4%;text-align:center;font-family:Georgia,"Times New Roman",serif;
+#hvMantraTxt{position:absolute;top:6px;z-index:4;left:4%;right:4%;text-align:center;font-family:Georgia,"Times New Roman",serif;
   font-size:clamp(18px,3vw,30px);color:#f3d27a;text-shadow:0 0 12px #ff8a0088;min-height:1.4em}
 #hvMantraTxt .sv{color:#fff3c4;opacity:0;transition:opacity .4s;margin-left:.3em;font-weight:bold}
 #hvMantraTxt.said .sv{opacity:1}
 #hvMantraTxt small{display:block;font-size:14px;color:#c9ae8a;font-family:system-ui,sans-serif;letter-spacing:.05em}
-.hvKund{position:relative;width:min(360px,80vw);flex:none}
+.hvKund{position:relative;width:min(270px,62vw);flex:none;z-index:2}
 .hvKund svg.kund{display:block;width:100%;height:auto;position:relative;z-index:2}
 #hvFire{position:absolute;left:-30%;width:160%;bottom:76%;z-index:3;pointer-events:none}
 .hvKund .drop{position:absolute;inset:-40% -10% 0 -10%}
@@ -223,8 +223,20 @@ body.dark .thHint{color:#c9ae8a}
 .hvHint{text-align:center;font-size:12px;color:#c9ae8a;padding:2px 10px}
 .hvCredit{text-align:center;font-size:10px;color:#8a7058;padding:2px 10px 8px}
 .hvFly{position:fixed;z-index:40;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;overflow:visible}
-@media(max-width:700px){.hvGrp{border-left:0;padding:0}.hvDevi{height:22vh}#hvMantraTxt{top:calc(22vh + 40px)}.hvTop{gap:6px;padding:8px 10px}.hvTop button{padding:6px 9px;font-size:13px}.hvSp{display:none}}
-@media(max-height:620px){.hvDevi{height:20vh}#hvMantraTxt{top:calc(20vh + 38px)}}
+@media(max-width:700px){.hvGrp{border-left:0;padding:0}.hvTop{gap:6px;padding:8px 10px}.hvTop button{padding:6px 9px;font-size:13px}.hvSp{display:none}}
+.hvSides{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hvSide{position:absolute;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:auto;transform:translateX(-50%)}
+#hvSL{left:calc(50% - 235px)}#hvSR{left:calc(50% + 235px)}
+.hvSide svg{cursor:pointer;overflow:visible}
+.hvSide button{font-size:14px;padding:7px 12px;background:#ffffff1c;color:#f3e6d3;white-space:nowrap}
+.hvSide button.on{background:#d08a2e;color:#fff}
+#hvAgar:not(.off) .tip{filter:drop-shadow(0 0 4px #ff4500)}
+body.hvOn #plate{z-index:35}body.hvOn .petal{z-index:41}
+@media(max-width:700px){
+  .hvSides{position:static;display:flex;justify-content:center;gap:10px;margin-top:6px;pointer-events:auto}
+  .hvSide{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:5px}
+  .hvSide svg{width:30px;height:auto}.hvSide button{font-size:12px;padding:5px 8px}
+  .hvDevi{top:58px;height:calc((100% - 230px)*.85)}.hvKund{width:min(210px,54vw)}.hvHint{display:none}}
 </style></head><body>
 <header><b onclick="menu()">ललिता सहस्रनाम</b><div id="mantra">Sri Matre Namaha</div><span id="opts"></span><button id="modeBtn" onclick="toggleEditMode()" style="display:none"></button><button id="shrBtn" onclick="toggleMiniShrine()" title="Show the shrine on this screen">🛕 Shrine</button><button onclick="hvOpenUI()" title="Open the havan">🔥 Havan</button><button onclick="cycleTheme()" id="thBtn">🌓 Theme</button><button id="tocBtn" onclick="toc()" style="display:none">📖 Contents</button><button onclick="menu()">☰ Menu</button></header>
 
@@ -293,6 +305,14 @@ body.dark .thHint{color:#c9ae8a}
 <g fill="#ffd27a" opacity=".55"><circle cx="150" cy="61" r="4"></circle><circle cx="110" cy="61" r="2.5"></circle><circle cx="190" cy="61" r="2.5"></circle><circle cx="70" cy="61" r="2"></circle><circle cx="230" cy="61" r="2"></circle>
 <circle cx="150" cy="94" r="3"></circle><circle cx="105" cy="94" r="2"></circle><circle cx="195" cy="94" r="2"></circle><circle cx="150" cy="126" r="2.5"></circle></g>
 <ellipse cx="150" cy="145" rx="110" ry="5" fill="#000" opacity=".35"></ellipse></svg></div>
+<div class="hvSides"><div class="hvSide" id="hvSL"><svg id="hvAgar" class="off" width="70" height="130" viewBox="0 0 70 130" onclick="hvToggleAgar()"><title>Light / put out the incense</title>
+<g class="smoke" fill="none" stroke="#b9b1a6" stroke-width="2.5" stroke-linecap="round"><path d="M35 40 q-8 -10 0 -20 q8 -10 0 -20"></path><path d="M35 40 q8 -10 0 -20 q-8 -10 0 -20"></path><path d="M35 40 q-6 -12 2 -22 q6 -8 -2 -18"></path></g>
+<line x1="35" y1="42" x2="35" y2="112" stroke="#6b3d1f" stroke-width="3"></line><line x1="35" y1="80" x2="35" y2="112" stroke="#a0522d" stroke-width="3"></line>
+<circle class="tip" cx="35" cy="42" r="2.6" fill="#ff4500"></circle><path d="M10 112 h50 l-6 12 h-38 z" fill="#c9a227"></path><ellipse cx="35" cy="112" rx="25" ry="4" fill="#e8cf6a"></ellipse></svg><button onclick="hvToggleAgar()" id="hvAgarBtn">Light incense</button><button onclick="aarti()">🪔 Short aarti</button><button onclick="petals()">🌸 Pushpanjali</button></div><div class="hvSide" id="hvSR"><svg width="80" height="120" viewBox="0 0 80 120" onclick="hvRing()"><title>Ring the bell</title><g id="hvBellG">
+<rect x="37" y="0" width="6" height="16" fill="#8a6a12"></rect><circle cx="40" cy="18" r="6" fill="none" stroke="#c9a227" stroke-width="3"></circle>
+<path d="M40 22 C22 22 18 40 17 62 C16 80 10 88 6 94 L74 94 C70 88 64 80 63 62 C62 40 58 22 40 22 Z" fill="#d4af37" stroke="#8a6a12" stroke-width="2"></path>
+<path d="M28 36 C24 50 24 70 22 84" stroke="#f5e08a" stroke-width="3" fill="none" opacity=".7"></path><rect x="6" y="90" width="68" height="7" rx="3" fill="#b8901f"></rect>
+<circle cx="40" cy="104" r="7" fill="#8a6a12"></circle></g></svg><button onclick="hvRing()">🔔 Bell</button><button class="laBtn" onclick="longAarti()">🪔 Long aarti</button></div></div>
 <div id="hvCount"></div>
 <div class="hvBtns"><button id="hvLight" onclick="hvLight()">🔥 Light the sacred fire</button><button id="hvPurna" onclick="hvPurnahuti()">🙏 Pūrṇāhuti</button></div>
 </div>
@@ -635,16 +655,16 @@ function ringBell(vol){
   const g=$('bellG');g.classList.remove('swing');void g.getBBox();g.classList.add('swing');
 }
 let aartiOn=false;
-function aarti(cont){if(!cont&&!aartiOn)openDarshan();if(aartiOn){if(!cont)return}const fr=document.querySelector('#shL .frame');if(!fr||!fr.offsetWidth){if(!cont)ringBell();return}
+function aarti(cont){if(!cont&&!aartiOn)openDarshan();if(aartiOn){if(!cont)return}const fr=hvOpen?$('hvDevi'):document.querySelector('#shL .frame');if(!fr||!fr.offsetWidth){if(!cont)ringBell();return}
   aartiOn=true;const pl=$('plate');pl.style.display='block';const t0=performance.now(),dur=9000;let lastB=-1;
-  (function an(now){const r=fr.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,rx=r.width/2-30,ry=r.height/2-30;
+  (function an(now){const F=(hvOpen?$('hvDevi'):document.querySelector('#shL .frame'))||fr,r=(F.offsetWidth?F:fr).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,rx=r.width/2-30,ry=r.height/2-30;
     const el=now-t0,p=cont?0:Math.min(1,el/dur),a=-Math.PI/2+(cont?el/3000:p*3)*Math.PI*2;
     pl.style.left=(cx+rx*Math.cos(a)-55)+'px';pl.style.top=(cy+ry*Math.sin(a)-40)+'px';
     if(!cont){const b=Math.floor(el/750);if(b!==lastB&&p<1){lastB=b;ringBell(.55)}}
     const going=cont?longOn:p<1;
     if(going&&!document.hidden)requestAnimationFrame(an);else if(going)setTimeout(()=>an(performance.now()),200);else{pl.style.display='none';aartiOn=false}})(t0);
 }
-function petals(){const fr=document.querySelector('#shL .frame').offsetWidth?[...document.querySelectorAll('.frame')]:[];
+function petals(){const fr=hvOpen&&$('hvDevi').offsetWidth?[$('hvDevi')]:document.querySelector('#shL .frame').offsetWidth?[...document.querySelectorAll('.frame')]:[];
   const els=fr.length?fr:[document.body];els.forEach(f=>{const r=f.getBoundingClientRect();
   for(let k=0;k<26;k++){const s=document.createElement('div');s.className='petal';s.textContent=['🌸','🌼','🏵️','🌺'][k%4];
     s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top-30-Math.random()*60)+'px';
@@ -888,17 +908,17 @@ function hvSize(){hvCv=$('hvFire');const r=hvCv.getBoundingClientRect(),dpr=Math
   hvCv.style.height=hvH+'px';hvCv.width=hvW*dpr;hvCv.height=hvH*dpr;hvG=hvCv.getContext('2d');hvG.setTransform(dpr,0,0,dpr,0,0)}
 function hvEmit(kind,x,y,o){hvP.push(Object.assign({k:kind,x,y,vx:0,vy:0,a:0,life:1,age:0,s:4},o))}
 function hvFrame(){if(!hvOpen){hvRaf=null;return}hvRaf=requestAnimationFrame(hvFrame);if(!hvG)return;
-  hvHeat+=(hvHeatTo-hvHeat)*.02;hvFlare*=.965;const heat=hvHeat+hvFlare,cx=hvW/2,by=hvH,pw=hvW*.36;
+  hvHeat+=(hvHeatTo-hvHeat)*.02;hvFlare*=.965;const heat=hvHeat+hvFlare,cx=hvW/2,by=hvH,pw=hvW*.36,sc=hvW/576;
   const em=$('kuEmber');if(em)em.setAttribute('opacity',Math.min(1,hvHeat*1.2+hvFlare*.5).toFixed(2));
   const dv=$('hvDevi');if(dv&&!dv.classList.contains('noPh'))dv.style.boxShadow='0 0 '+(20+heat*40+Math.random()*8)+'px #ff8a00'+(heat>.3?'88':'33');
   const n=Math.round(heat*7+(Math.random()<heat%1?1:0));
   for(let i=0;i<n;i++){const off=(Math.random()+Math.random()+Math.random()-1.5)/1.5;
-    hvEmit('f',cx+off*pw,by-4,{vx:off*-.35+(Math.random()-.5)*.4,vy:-(1.6+Math.random()*1.8)*(1+hvFlare*.6),s:(10+Math.random()*16)*(1-Math.abs(off)*.6)*(1+hvFlare*.5),life:40+Math.random()*30})}
-  if(heat>.2&&Math.random()<.25+hvFlare*.6)hvEmit('e',cx+(Math.random()-.5)*pw*1.4,by-10,{vx:(Math.random()-.5)*1.4,vy:-(2+Math.random()*3)*(1+hvFlare),s:1.6,life:50+Math.random()*50});
-  if(heat>.15&&Math.random()<.18+hvFlare*.3)hvEmit('s',cx+(Math.random()-.5)*pw*.6,by-hvH*.45*Math.min(1.4,heat),{vx:(Math.random()-.5)*.3,vy:-(.5+Math.random()*.5),s:14+Math.random()*10,life:140+Math.random()*60});
+    hvEmit('f',cx+off*pw,by-4,{vx:off*-.35+(Math.random()-.5)*.4,vy:-(1.6+Math.random()*1.8)*(1+hvFlare*.6)*sc,s:(10+Math.random()*16)*(1-Math.abs(off)*.6)*(1+hvFlare*.5)*sc,life:40+Math.random()*30})}
+  if(heat>.2&&Math.random()<.25+hvFlare*.6)hvEmit('e',cx+(Math.random()-.5)*pw*1.4,by-10,{vx:(Math.random()-.5)*1.4,vy:-(2+Math.random()*3)*(1+hvFlare)*sc,s:1.6,life:30+Math.random()*30});
+  if(heat>.15&&Math.random()<.18+hvFlare*.3)hvEmit('s',cx+(Math.random()-.5)*pw*.7,by-hvH*.18*Math.min(1.3,heat),{vx:(Math.random()-.5)*.4,vy:-(.3+Math.random()*.3)*sc,s:(10+Math.random()*8)*sc,life:60+Math.random()*40});
   hvG.clearRect(0,0,hvW,hvH);
   hvG.globalCompositeOperation='source-over';
-  for(const p of hvP)if(p.k==='s'){const t=p.age/p.life;hvG.fillStyle='rgba(150,140,130,'+(.07*Math.sin(Math.PI*t)).toFixed(3)+')';hvG.beginPath();hvG.arc(p.x,p.y,p.s*(1+t*2),0,7);hvG.fill()}
+  for(const p of hvP)if(p.k==='s'){const t=p.age/p.life;hvG.fillStyle='rgba(150,140,130,'+(.07*Math.sin(Math.PI*t)).toFixed(3)+')';hvG.beginPath();hvG.arc(p.x,p.y,p.s*(1+t*1.2),0,7);hvG.fill()}
   hvG.globalCompositeOperation='lighter';
   for(const p of hvP){if(p.k==='s')continue;const t=p.age/p.life;
     if(p.k==='f'){const r=p.s*(1-t*.75);let col;
@@ -975,13 +995,16 @@ function hvPurnahuti(){if(!hvLit||hvDone)return;hvAutoStop();hvDone=true;hvFlare
     s.style.animationDuration=(3+Math.random()*2.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}
   hvShow()}
 function hvReset(){hvAutoStop();hvLit=false;hvDone=false;hvCount=0;hvHeatTo=0;hvFlare=0;hvFireOff();hvShow()}
-function hvOpenUI(){hvOpen=true;$('havan').classList.add('on');document.body.style.overflow='hidden';
+function hvOpenUI(){hvOpen=true;$('havan').classList.add('on');document.body.classList.add('hvOn');document.body.style.overflow='hidden';
   const dv=$('hvDevi');if(PH.L){$('hvImg').src=PH.L;dv.classList.remove('noPh')}else dv.classList.add('noPh');
   $('hvMantra').value=store.get('ls_hvmantra')||'nam';$('hvFireVol').value=store.get('ls_hvfire')||55;
   hvCtx();hvBuf('conch',CONCH);hvBuf('fire',FIRE);loadBell();
   requestAnimationFrame(()=>{hvSize();if(!hvRaf)hvFrame()});hvShow();if(hvLit)hvFireOn()}
-function hvClose(){hvOpen=false;hvAutoStop();hvFireOff();hvOmStop();$('havan').classList.remove('on');document.body.style.overflow=''}
+function hvClose(){hvOpen=false;hvAutoStop();hvFireOff();hvOmStop();$('havan').classList.remove('on');document.body.classList.remove('hvOn');document.body.style.overflow=''}
 window.addEventListener('resize',()=>{if(hvOpen)hvSize()});
+
+function hvToggleAgar(){const a=$('hvAgar');a.classList.toggle('off');const on=!a.classList.contains('off');$('hvAgarBtn').textContent=on?'Put out incense':'Light incense';$('hvAgarBtn').classList.toggle('on',on)}
+function hvRing(){ringBell();const g=$('hvBellG');if(!g)return;g.classList.remove('swing');void g.getBoundingClientRect();g.classList.add('swing')}
 
 menu();
 </script></body></html>
