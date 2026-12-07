@@ -237,6 +237,7 @@ body.hvOn #plate{z-index:35}body.hvOn .petal{z-index:41}
   .hvSide{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:5px}
   .hvSide svg{width:30px;height:auto}.hvSide button{font-size:12px;padding:5px 8px}
   .hvDevi{top:58px;height:calc((100% - 230px)*.85)}.hvKund{width:min(210px,54vw)}.hvHint{display:none}}
+#hvMantraTxt .nm{position:relative;display:inline-block}#hvMantraTxt .nm .sv{position:absolute;left:100%;top:0;white-space:nowrap}
 </style></head><body>
 <header><b onclick="menu()">ललिता सहस्रनाम</b><div id="mantra">Sri Matre Namaha</div><span id="opts"></span><button id="modeBtn" onclick="toggleEditMode()" style="display:none"></button><button id="shrBtn" onclick="toggleMiniShrine()" title="Show the shrine on this screen">🛕 Shrine</button><button onclick="hvOpenUI()" title="Open the havan">🔥 Havan</button><button onclick="cycleTheme()" id="thBtn">🌓 Theme</button><button id="tocBtn" onclick="toc()" style="display:none">📖 Contents</button><button onclick="menu()">☰ Menu</button></header>
 
@@ -941,8 +942,8 @@ function hvShow(said){const tg=hvTarget(),m=$('hvMantra').value,el=$('hvMantraTx
   $('hvCount').textContent=hvLit?('Āhuti '+hvCount+(tg?' / '+tg:'')+(hvDone?' · havan complete 🙏':'')):'';
   if(!hvLit){el.innerHTML='<small>Light the sacred fire to begin</small>';el.classList.remove('said')}
   else if(hvDone){el.innerHTML='Pūrṇāhuti <span class="sv">Svāhā</span>';el.classList.add('said')}
-  else if(m==='nam'){const n=said?hvCount:hvCount+1;el.innerHTML='<small>'+(said?'Name ':'Next · name ')+(((n-1)%1000)+1)+'</small><span class="nm"></span><span class="sv">Svāhā</span>';
-    el.querySelector('.nm').textContent=hvName(n);el.classList.toggle('said',!!said)}
+  else if(m==='nam'){const n=said?hvCount:hvCount+1;el.innerHTML='<small>'+(said?'Name ':'Next · name ')+(((n-1)%1000)+1)+'</small><span class="nm"><span class="t"></span><span class="sv">Svāhā</span></span>';
+    el.querySelector('.nm .t').textContent=hvName(n);el.classList.toggle('said',!!said)}
   else{el.innerHTML='<span class="sv">Oṃ Svāhā</span>';el.classList.toggle('said',!!said)}
   const pr=$('hvPurna');pr.style.display=hvLit&&!hvDone?'inline-block':'none';pr.classList.toggle('ready',!!(tg&&hvCount>=tg));
   $('hvLight').style.display=hvLit?'none':'inline-block'}
