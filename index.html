@@ -1203,14 +1203,13 @@ const AhutiCore = (() => {
 })();
 
 
-let hvCamOn=false,hvCamLM=null,hvCamStream=null,hvCamRAF=0,hvCamLast=-1,hvCamK='samagri';
+let hvCamOn=false,hvCamLM=null,hvCamStream=null,hvCamRAF=0,hvCamLast=-1,hvCamI=0;
+const HV_CAM_SEQ=['samagri','ghee','rice','flowers']; // each camera ahuti moves to the next item
 const hvCamDet=AhutiCore.createDetector({tight:0.38,holdMs:400,cooldownMs:800,voteN:3,voteNeed:2});
 const HV_CAM_EVERY=80; // ms between hand checks (~12 a second)
 let hvCamDel='CPU';try{hvCamDel=localStorage.getItem('hvCamDel')||'CPU'}catch(e){}
 let hvCamNext=0;
 const HV_CAM_MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/';
-// remember the last tray item tapped/dragged; the camera offers that one
-document.querySelectorAll('.hvItem').forEach(it=>it.addEventListener('pointerdown',()=>{hvCamK=it.dataset.k}));
 function hvCamMsg(t){$('hvCamMsg').innerHTML=t}
 function hvCamToggle(ev){
   if(ev&&ev.shiftKey){hvCamDel=hvCamDel==='CPU'?'GPU':'CPU';try{localStorage.setItem('hvCamDel',hvCamDel)}catch(e){}
@@ -1246,7 +1245,7 @@ function hvCamStop(){
 }
 function hvCamOffer(){
   if(!hvLit){hvPulse();return}if(hvDone)return;
-  const k=hvCamK,it=document.querySelector('.hvItem[data-k="'+k+'"]'),r=it.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/3;
+  const k=HV_CAM_SEQ[hvCamI++%HV_CAM_SEQ.length],it=document.querySelector('.hvItem[data-k="'+k+'"]'),r=it.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/3;
   const el=hvFlyEl(k);el.style.left=x+'px';el.style.top=y+'px';hvThrow(k,el,x,y,()=>hvOffer(k));
 }
 function hvCamLoop(){
@@ -1259,6 +1258,7 @@ function hvCamLoop(){
   $('hvCamM').classList.toggle('on',r.mudra);$('hvCamR').classList.toggle('on',r.armed);$('hvCamB').style.width=(r.armed?100:r.holdPct*100)+'%';
   if(r.fired)hvCamOffer();
 }
-// closing the havan also turns the camera off
+// closing the havan also turns the camera off; New havan starts the loop at Samagri again
+{const _hvReset=hvReset;hvReset=function(){hvCamI=0;_hvReset()}}
 {const _hvClose=hvClose;hvClose=function(){hvCamStop();_hvClose()}}
 </script></body></html>
