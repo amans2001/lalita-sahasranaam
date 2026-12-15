@@ -804,12 +804,13 @@ function moveCard(k,d){const j=k+d;if(j<0||j>=C.length)return;
 function resetOrder(){if(!confirm('Put every verse back in its original order?'))return;delete ORD[M];saveORD();build(true);tocFill();msg('Original order restored.')}
 function tocClose(){$('tocBox').style.display='none'}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const looseW=s=>norm(s).replace(/[^a-z ]/g,' ').replace(/sh/g,'s').replace(/ee/g,'i').replace(/oo/g,'u').replace(/w/g,'v').replace(/ri/g,'r').replace(/(.)\1+/g,'$1');
 const loose=s=>norm(s).replace(/[^a-z]/g,'').replace(/sh/g,'s').replace(/ee/g,'i').replace(/oo/g,'u').replace(/w/g,'v').replace(/ri/g,'r').replace(/(.)\1+/g,'$1');
 function tocFill(){const q=norm($('tocQ').value.trim()),lq=loose(q),num=/^\d+$/.test(q)?+q:0;const L=$('tocList');L.innerHTML='';
   const TX=c=>c.u.map(u=>u.lines.map(l=>l.map(w=>w.t).join(' ')).join(' ')).join(' · ');
-  const deep=!!(q&&!num&&lq.length>3&&!C.some(c=>{const t=TX(c);return norm(t).includes(q)||loose(t).includes(lq)}));
+  const deep=!!(q&&!num&&lq.length>3&&!C.some(c=>{const t=TX(c);return norm(t).includes(q)||looseW(t).includes(lq)}));
   C.forEach((c,k)=>{const txt=c.u.map(u=>u.lines.map(l=>l.map(w=>w.t).join(' ')).join(' ')).join(' · ');
-    if(q&&!(num?c.u.some(u=>u.n===num):(norm(txt).includes(q)||(lq&&loose(txt).includes(lq))||(deep&&loose(txt).replace(/a/g,'').includes(lq.replace(/a/g,''))))))return;
+    if(q&&!(num?c.u.some(u=>u.n===num):(norm(txt).includes(q)||(lq&&looseW(txt).includes(lq))||(deep&&looseW(txt).replace(/a/g,'').includes(lq.replace(/a/g,''))))))return;
     const ws=W.filter(x=>WC[x]===k),done=ws.length&&ws.every(x=>T[x]);
     const d=document.createElement('div');d.className='ti'+(k===ci?' cur':'');
     d.innerHTML='<b></b><span></span>'+(done?'<i title="audio timed">✓</i>':'')+'<button class="mv">↑</button><button class="mv">↓</button>';
